@@ -6,7 +6,9 @@ import NomeMarca from './NomeMarca'
 import BotaoInstalarApp from './BotaoInstalarApp'
 import { useBranding } from '../hooks/useBranding'
 
-const normalizar = (texto) => (texto ?? '').trim().toLowerCase()
+// Sem acento e sem espaço extra: "Chunti Baloes" (login) tem que bater com "Chunti Balões" (nome fantasia).
+const normalizar = (texto) =>
+  (texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()
 const ROTULO_PAPEL = { admin: 'Administrador', gestor: 'Gestor', tecnico: 'Equipe', cliente: 'Cliente' }
 
 export default function Header({ onToggleSidebar }) {
