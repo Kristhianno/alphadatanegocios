@@ -4,7 +4,8 @@ import { useBranding } from '../../hooks/useBranding'
 import { useAuth } from '../../hooks/useAuth'
 import { api } from '../../services/api'
 import { diasRestantesTrial } from '../../utils/trial'
-import { CICLO_PADRAO, NOME_MARKETING_PLANO, OPCOES_CICLO, ROTULO_CICLO, formatarPreco, precoMensalDoCiclo } from '../../data/planos'
+import { CICLO_PADRAO, NOME_MARKETING_PLANO, OPCOES_CICLO, ROTULO_CICLO, formatarPreco, precoMensalDoCiclo, temCrm } from '../../data/planos'
+import CardIntegracoes from '../../components/CardIntegracoes'
 
 const CHAVE_CONFIG = 'alphadata_config'
 const PADRAO = { notifEmail: true, notifSMS: false, notifWhatsapp: true }
@@ -163,6 +164,7 @@ function CardAssinatura() {
 export default function Configuracoes() {
   const { showToast } = useToast()
   const { nomeExibido } = useBranding()
+  const { user } = useAuth()
 
   const [config, setConfig] = useState(() => {
     try {
@@ -186,6 +188,8 @@ export default function Configuracoes() {
       <h1 className="text-h1 text-primary">Configurações {nomeExibido}</h1>
 
       <CardAssinatura />
+
+      {user?.papel === 'admin' && temCrm(user) && <CardIntegracoes />}
 
       <form onSubmit={salvar} className="bg-surface rounded-card shadow-card p-5 flex flex-col gap-5">
         <div>

@@ -28,6 +28,8 @@ import crmRoutes from './routes/crm.routes.js'
 import arquivosRoutes from './routes/arquivos.routes.js'
 import portfolioRoutes from './routes/portfolio.routes.js'
 import modeloContratoRoutes from './routes/modelo-contrato.routes.js'
+import integracoesRoutes from './routes/integracoes.routes.js'
+import iaRoutes from './routes/ia.routes.js'
 import { tratarErro } from './middleware/erro.middleware.js'
 import type { AppEnv } from './types/hono.js'
 
@@ -77,6 +79,8 @@ app.route('/crm', crmRoutes)
 app.route('/arquivos', arquivosRoutes)
 app.route('/portfolio', portfolioRoutes)
 app.route('/modelo-contrato', modeloContratoRoutes)
+app.route('/integracoes', integracoesRoutes)
+app.route('/ia', iaRoutes)
 
 app.notFound((c) => c.json({ erro: { codigo: 'ROTA_NAO_ENCONTRADA', mensagem: `Rota "${c.req.method} ${c.req.path}" não existe.` } }, 404))
 

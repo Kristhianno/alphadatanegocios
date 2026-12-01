@@ -4,6 +4,7 @@
  * o formato das variáveis de contexto (`c.set`/`c.get`) como generic.
  */
 import type { Conta, Papel } from '../models/User.js'
+import type { AcessoIntegracao } from '../services/IntegracaoService.js'
 
 export interface UsuarioAutenticado {
   id: string
@@ -17,6 +18,8 @@ export interface Variaveis {
   usuarioAutenticado: UsuarioAutenticado
   conta: Conta
   dadosValidados: unknown
+  /** Preenchido só nas rotas autenticadas por chave de integração (ver integracao.middleware.ts). */
+  integracao: AcessoIntegracao
 }
 
 export type AppEnv = { Variables: Variaveis }
